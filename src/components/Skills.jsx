@@ -1,149 +1,216 @@
-import { useState, useEffect, useRef } from 'react';
+import { motion } from "framer-motion";
 
-const SkillBar = ({ skill, level, color }) => {
-  const [width, setWidth] = useState(0);
-  const barRef = useRef(null);
+import {
+  BrainCircuit,
+  Code2,
+  Database,
+  Cloud,
+  Wrench,
+  Server,
+} from "lucide-react";
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            setWidth(level);
-          }, 300);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.2 }
-    );
+const skillCategories = [
+  {
+    title: "AI & LLM Engineering",
+    icon: BrainCircuit,
+    color: "from-cyan-500 to-blue-600",
+    skills: [
+      "LLMs",
+      "RAG Pipelines",
+      "Prompt Engineering",
+      "Multi-Agent Systems",
+      "AI Workflows",
+      "OpenAI APIs",
+    ],
+  },
 
-    if (barRef.current) {
-      observer.observe(barRef.current);
-    }
+  {
+    title: "Backend Development",
+    icon: Server,
+    color: "from-purple-500 to-pink-600",
+    skills: [
+      "FastAPI",
+      "Flask",
+      "Django",
+      "REST APIs",
+      "Python",
+      "Authentication Systems",
+    ],
+  },
 
-    return () => {
-      if (barRef.current) {
-        observer.unobserve(barRef.current);
-      }
-    };
-  }, [level]);
+  {
+    title: "Frontend Development",
+    icon: Code2,
+    color: "from-blue-500 to-cyan-500",
+    skills: [
+      "React.js",
+      "JavaScript",
+      "Tailwind CSS",
+      "HTML",
+      "CSS",
+      "Responsive UI",
+    ],
+  },
 
-  return (
-    <div className="mb-6">
-      <div className="flex justify-between mb-1">
-        <span className="text-gray-700 dark:text-gray-300 font-medium">{skill}</span>
-        <span className="text-gray-600 dark:text-gray-400 text-sm">{level}%</span>
-      </div>
-      <div ref={barRef} className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
-        <div 
-          className={`h-2.5 rounded-full ${color}`}
-          style={{ width: `${width}%`, transition: 'width 1s ease-in-out' }}
-        ></div>
-      </div>
-    </div>
-  );
-};
+  {
+    title: "Databases & Cloud",
+    icon: Database,
+    color: "from-green-500 to-emerald-600",
+    skills: [
+      "MongoDB",
+      "MySQL",
+      "Firebase",
+      "Google Cloud",
+      "Microsoft Azure",
+      "SQL",
+    ],
+  },
+
+  {
+    title: "Developer Tools",
+    icon: Wrench,
+    color: "from-orange-500 to-red-500",
+    skills: [
+      "Git",
+      "GitHub",
+      "Docker",
+      "Postman",
+      "Vite",
+      "Streamlit",
+    ],
+  },
+
+  {
+    title: "Currently Exploring",
+    icon: Cloud,
+    color: "from-pink-500 to-purple-600",
+    skills: [
+      "Agentic AI",
+      "Scalable AI Systems",
+      "Advanced RAG",
+      "LLMOps",
+      "AI Infrastructure",
+      "AI Automation",
+    ],
+  },
+];
 
 const Skills = () => {
-  const sectionRef = useRef(null);
-  const headingRef = useRef(null);
-  const contentRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        if (entry.isIntersecting) {
-          headingRef.current.classList.remove('opacity-0', 'translate-y-5');
-          setTimeout(() => {
-            contentRef.current.classList.remove('opacity-0');
-          }, 300);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
-  }, []);
-
-  const frontendSkills = [
-    { skill: 'React', level: 90, color: 'bg-blue-600' },
-    { skill: 'JavaScript', level: 85, color: 'bg-yellow-500' },
-    { skill: 'TypeScript', level: 80, color: 'bg-blue-500' },
-    { skill: 'HTML & CSS', level: 95, color: 'bg-orange-500' },
-  ];
-
-  const toolsSkills = [
-    { skill: 'Tailwind CSS', level: 88, color: 'bg-teal-500' },
-    { skill: 'Git & GitHub', level: 85, color: 'bg-gray-800' },
-    { skill: 'Webpack/Vite', level: 75, color: 'bg-purple-600' },
-    { skill: 'Figma', level: 70, color: 'bg-pink-500' },
-  ];
-
   return (
-    <section id="skills" ref={sectionRef} className="py-20 bg-gray-50 dark:bg-gray-900">
-      <div className="max-w-4xl mx-auto">
-        <h2 
-          ref={headingRef}
-          className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800 dark:text-white transition-all duration-700 transform opacity-0 translate-y-5"
-        >
-          My <span className="text-indigo-600">Skills</span>
+    <section id="skills" className="relative py-32">
+
+      {/* HEADER */}
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
+        viewport={{ once: true }}
+        className="text-center mb-20"
+      >
+
+        <p className="text-cyan-400 font-semibold tracking-widest uppercase mb-4">
+          Technical Expertise
+        </p>
+
+        <h2 className="text-4xl md:text-6xl font-black text-white mb-6">
+          Skills &
+          <span className="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+            {" "}Technologies
+          </span>
         </h2>
-        
-        <div 
-          ref={contentRef} 
-          className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 transition-opacity duration-1000 opacity-0"
-        >
-          <div className="grid md:grid-cols-2 gap-8">
-            <div>
-              <h3 className="text-xl font-semibold mb-6 text-gray-800 dark:text-white">Frontend Development</h3>
-              {frontendSkills.map((skill) => (
-                <SkillBar 
-                  key={skill.skill} 
-                  skill={skill.skill} 
-                  level={skill.level} 
-                  color={skill.color} 
-                />
-              ))}
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold mb-6 text-gray-800 dark:text-white">Tools & Technologies</h3>
-              {toolsSkills.map((skill) => (
-                <SkillBar 
-                  key={skill.skill} 
-                  skill={skill.skill} 
-                  level={skill.level} 
-                  color={skill.color} 
-                />
-              ))}
-            </div>
-          </div>
-          
-          <div className="mt-10">
-            <h3 className="text-xl font-semibold mb-6 text-gray-800 dark:text-white">Other Skills</h3>
-            <div className="flex flex-wrap gap-3">
-              {['Redux', 'Next.js', 'SASS', 'Jest', 'GraphQL', 'Node.js', 'Express', 'MongoDB', 'RESTful APIs', 'Responsive Design', 'UI/UX', 'Performance Optimization'].map((skill) => (
-                <span 
-                  key={skill} 
-                  className="px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-full text-sm font-medium"
+
+        <p className="max-w-3xl mx-auto text-lg text-gray-400 leading-relaxed">
+          Building modern AI-powered systems using scalable backend
+          technologies, intelligent workflows, and responsive interfaces.
+        </p>
+
+      </motion.div>
+
+      {/* GRID */}
+      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+
+        {skillCategories.map((category, index) => {
+          const Icon = category.icon;
+
+          return (
+            <motion.div
+              key={category.title}
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.6,
+                delay: index * 0.1,
+              }}
+              viewport={{ once: true }}
+              whileHover={{
+                y: -10,
+              }}
+              className="group relative overflow-hidden rounded-[32px] border border-white/10 bg-white/5 backdrop-blur-2xl p-8 shadow-2xl transition-all"
+            >
+
+              {/* GLOW */}
+              <div
+                className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br ${category.color} blur-3xl`}
+              />
+
+              {/* CONTENT */}
+              <div className="relative z-10">
+
+                {/* ICON */}
+                <div
+                  className={`w-16 h-16 rounded-2xl bg-gradient-to-r ${category.color} flex items-center justify-center mb-6 shadow-xl`}
                 >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
+                  <Icon className="text-white" size={30} />
+                </div>
+
+                {/* TITLE */}
+                <h3 className="text-2xl font-bold text-white mb-6">
+                  {category.title}
+                </h3>
+
+                {/* SKILLS */}
+                <div className="flex flex-wrap gap-3">
+
+                  {category.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-4 py-2 rounded-full border border-white/10 bg-white/5 text-sm text-gray-300 hover:border-cyan-500/30 hover:text-cyan-300 transition-all"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+
+                </div>
+
+              </div>
+
+            </motion.div>
+          );
+        })}
+
       </div>
+
+      {/* BOTTOM SECTION */}
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+        className="mt-24 rounded-[32px] border border-white/10 bg-gradient-to-br from-cyan-500/10 to-purple-500/10 backdrop-blur-2xl p-10 text-center"
+      >
+
+        <h3 className="text-3xl md:text-4xl font-black text-white mb-6">
+          Building Scalable AI Systems
+        </h3>
+
+        <p className="max-w-3xl mx-auto text-lg text-gray-300 leading-relaxed">
+          Focused on creating intelligent applications powered by
+          modern AI architectures, backend engineering,
+          and seamless user experiences.
+        </p>
+
+      </motion.div>
+
     </section>
   );
 };

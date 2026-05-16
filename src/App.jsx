@@ -1,22 +1,23 @@
-// App.jsx
-import { useState, useEffect } from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import LoadingScreen from './components/LoadingScreen';
+import { useState, useEffect } from "react";
+
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Skills from "./components/Skills";
+import Projects from "./components/Projects";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import LoadingScreen from "./components/LoadingScreen";
 
 function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Simulate loading time
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       setLoading(false);
-    }, 2000);
+    }, 2200);
+
+    return () => clearTimeout(timer);
   }, []);
 
   if (loading) {
@@ -24,16 +25,26 @@ function App() {
   }
 
   return (
-    <div className="bg-gray-50 dark:bg-gray-900 min-h-screen">
+    <div className="bg-[#030712] min-h-screen overflow-x-hidden text-white">
+
       <Navbar />
-      <div className="container mx-auto px-4">
+
+      <main className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12">
+
         <Hero />
+
         <About />
+
         <Skills />
+
         <Projects />
+
         <Contact />
-      </div>
+
+      </main>
+
       <Footer />
+
     </div>
   );
 }

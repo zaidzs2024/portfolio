@@ -1,40 +1,175 @@
-// components/LoadingScreen.jsx
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
 const LoadingScreen = () => {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setProgress((prevProgress) => {
-        const newProgress = prevProgress + 5;
-        if (newProgress >= 100) {
+      setProgress((prev) => {
+        if (prev >= 100) {
           clearInterval(interval);
           return 100;
         }
-        return newProgress;
+
+        return prev + 4;
       });
-    }, 100);
+    }, 60);
 
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <div className="fixed inset-0 bg-white dark:bg-gray-900 flex flex-col items-center justify-center z-50">
-      <div className="w-24 h-24 mb-8">
-        <svg className="animate-spin text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-        </svg>
+    <motion.div
+      initial={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[999] flex items-center justify-center overflow-hidden bg-[#030712]"
+    >
+
+      {/* BACKGROUND GLOWS */}
+      <div className="absolute top-20 left-20 w-72 h-72 rounded-full bg-cyan-500/20 blur-[120px]" />
+
+      <div className="absolute bottom-20 right-20 w-72 h-72 rounded-full bg-purple-500/20 blur-[120px]" />
+
+      {/* GRID */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
+
+      {/* CONTENT */}
+      <div className="relative z-10 flex flex-col items-center">
+
+        {/* LOGO */}
+        <motion.div
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{
+            scale: 1,
+            opacity: 1,
+          }}
+          transition={{
+            duration: 0.6,
+          }}
+          className="mb-10"
+        >
+
+          <div className="relative w-32 h-32 flex items-center justify-center">
+
+            {/* OUTER RING */}
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{
+                repeat: Infinity,
+                duration: 8,
+                ease: "linear",
+              }}
+              className="absolute inset-0 rounded-full border border-cyan-500/20"
+            />
+
+            {/* MIDDLE RING */}
+            <motion.div
+              animate={{ rotate: -360 }}
+              transition={{
+                repeat: Infinity,
+                duration: 6,
+                ease: "linear",
+              }}
+              className="absolute inset-3 rounded-full border border-purple-500/20"
+            />
+
+            {/* INNER CORE */}
+            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-cyan-400 to-purple-500 flex items-center justify-center shadow-2xl shadow-cyan-500/30">
+
+              <span className="text-3xl font-black text-white">
+                Z
+              </span>
+
+            </div>
+
+          </div>
+
+        </motion.div>
+
+        {/* TITLE */}
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            delay: 0.2,
+            duration: 0.6,
+          }}
+          className="text-4xl md:text-5xl font-black mb-4"
+        >
+
+          <span className="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+            ZAID
+          </span>
+
+          <span className="text-white">
+            .
+          </span>
+
+        </motion.h1>
+
+        {/* SUBTITLE */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{
+            delay: 0.4,
+          }}
+          className="text-gray-400 mb-10 tracking-widest uppercase text-sm"
+        >
+
+          Initializing AI Portfolio System...
+
+        </motion.p>
+
+        {/* PROGRESS BAR */}
+        <div className="w-[280px] h-2 rounded-full bg-white/5 overflow-hidden border border-white/10">
+
+          <motion.div
+            initial={{ width: 0 }}
+            animate={{
+              width: `${progress}%`,
+            }}
+            transition={{
+              ease: "easeOut",
+            }}
+            className="h-full bg-gradient-to-r from-cyan-400 to-purple-500"
+          />
+
+        </div>
+
+        {/* PERCENTAGE */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="mt-4 text-cyan-300 text-sm font-medium"
+        >
+
+          {progress}% Loaded
+
+        </motion.p>
+
+        {/* TERMINAL TEXT */}
+        <div className="mt-10 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl px-6 py-4 text-left text-sm text-gray-400 font-mono w-[320px]">
+
+          <p>{">"} Booting AI Modules...</p>
+
+          <p>{">"} Loading Neural Interface...</p>
+
+          <p>{">"} Initializing Projects...</p>
+
+          <p className="text-cyan-300">
+            {">"} Portfolio Ready
+          </p>
+
+        </div>
+
       </div>
-      <div className="w-64 h-2 bg-gray-200 rounded-full overflow-hidden">
-        <div 
-          className="h-full bg-indigo-600 transition-all duration-300 ease-out" 
-          style={{ width: `${progress}%` }}
-        ></div>
-      </div>
-      <div className="mt-4 text-gray-600 dark:text-gray-300 font-medium">Loading Portfolio...</div>
-    </div>
+
+    </motion.div>
   );
 };
 
