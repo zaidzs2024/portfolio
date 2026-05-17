@@ -11,7 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 
-const Hero = () => {
+const Hero = ({ darkMode }) => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24">
 
@@ -36,10 +36,22 @@ const Hero = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 backdrop-blur-md mb-6"
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border backdrop-blur-md mb-6 ${
+                darkMode
+                  ? "border-cyan-500/20 bg-cyan-500/10"
+                  : "border-cyan-300 bg-cyan-100"
+              }`}
             >
-              <Sparkles className="text-cyan-400" size={16} />
-              <span className="text-sm text-cyan-300 font-medium">
+              <Sparkles
+                className={darkMode ? "text-cyan-400" : "text-cyan-600"}
+                size={16}
+              />
+
+              <span
+                className={`text-sm font-medium ${
+                  darkMode ? "text-cyan-300" : "text-cyan-700"
+                }`}
+              >
                 CS undergrad passionate about building AI-native applications
               </span>
             </motion.div>
@@ -47,7 +59,7 @@ const Hero = () => {
             {/* TITLE */}
             <h1 className="text-5xl md:text-7xl font-black leading-tight mb-6">
 
-              <span className="text-white">
+              <span className={darkMode ? "text-white" : "text-gray-900"}>
                 Building
               </span>
 
@@ -59,14 +71,18 @@ const Hero = () => {
 
               <br />
 
-              <span className="text-white">
+              <span className={darkMode ? "text-white" : "text-gray-900"}>
                 Systems.
               </span>
 
             </h1>
 
             {/* TYPING ANIMATION */}
-            <div className="text-xl md:text-2xl text-gray-300 font-medium mb-8 h-16">
+            <div
+              className={`text-xl md:text-2xl font-medium mb-8 h-16 ${
+                darkMode ? "text-gray-300" : "text-gray-700"
+              }`}
+            >
 
               <TypeAnimation
                 sequence={[
@@ -91,7 +107,11 @@ const Hero = () => {
             </div>
 
             {/* DESCRIPTION */}
-            <p className="text-gray-400 text-lg leading-relaxed max-w-2xl mb-10">
+            <p
+              className={`text-lg leading-relaxed max-w-2xl mb-10 ${
+                darkMode ? "text-gray-400" : "text-gray-700"
+              }`}
+            >
               Final-year Computer Science undergraduate passionate about
               building AI-native applications using LLMs, RAG pipelines,
               FastAPI, and Multi-Agent Systems. Focused on creating
@@ -123,7 +143,11 @@ const Hero = () => {
                 href="/ZAID_Z_S_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-7 py-4 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl text-white hover:bg-white/10 transition-all"
+                className={`flex items-center gap-2 px-7 py-4 rounded-2xl border backdrop-blur-xl transition-all ${
+                  darkMode
+                    ? "border-white/10 bg-white/5 text-white hover:bg-white/10"
+                    : "border-gray-300 bg-white text-gray-900 hover:bg-gray-100"
+                }`}
               >
                 Resume
                 <Download size={18} />
@@ -139,9 +163,16 @@ const Hero = () => {
                 href="https://github.com/zaidzs2024/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-2xl border border-white/10 bg-white/5 hover:bg-cyan-500/10 hover:border-cyan-500/30 transition-all"
+                className={`p-3 rounded-2xl border transition-all ${
+                  darkMode
+                    ? "border-white/10 bg-white/5 hover:bg-cyan-500/10 hover:border-cyan-500/30"
+                    : "border-gray-300 bg-white hover:bg-cyan-50 hover:border-cyan-400"
+                }`}
               >
-                <GitBranch className="text-gray-300" size={22} />
+                <GitBranch
+                  className={darkMode ? "text-gray-300" : "text-gray-700"}
+                  size={22}
+                />
               </a>
 
               {/* LINKEDIN */}
@@ -149,17 +180,31 @@ const Hero = () => {
                 href="https://www.linkedin.com/in/zaid-z-s-2652a62a6/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-2xl border border-white/10 bg-white/5 hover:bg-cyan-500/10 hover:border-cyan-500/30 transition-all"
+                className={`p-3 rounded-2xl border transition-all ${
+                  darkMode
+                    ? "border-white/10 bg-white/5 hover:bg-cyan-500/10 hover:border-cyan-500/30"
+                    : "border-gray-300 bg-white hover:bg-cyan-50 hover:border-cyan-400"
+                }`}
               >
-                <Link className="text-gray-300" size={22} />
+                <Link
+                  className={darkMode ? "text-gray-300" : "text-gray-700"}
+                  size={22}
+                />
               </a>
 
               {/* EMAIL */}
               <a
                 href="mailto:zaidshah.2023@gmail.com"
-                className="p-3 rounded-2xl border border-white/10 bg-white/5 hover:bg-cyan-500/10 hover:border-cyan-500/30 transition-all"
+                className={`p-3 rounded-2xl border transition-all ${
+                  darkMode
+                    ? "border-white/10 bg-white/5 hover:bg-cyan-500/10 hover:border-cyan-500/30"
+                    : "border-gray-300 bg-white hover:bg-cyan-50 hover:border-cyan-400"
+                }`}
               >
-                <Mail className="text-gray-300" size={22} />
+                <Mail
+                  className={darkMode ? "text-gray-300" : "text-gray-700"}
+                  size={22}
+                />
               </a>
 
             </div>
@@ -185,7 +230,13 @@ const Hero = () => {
             >
 
               {/* MAIN CARD */}
-              <div className="relative rounded-[32px] border border-white/10 bg-white/5 backdrop-blur-2xl p-8 shadow-2xl overflow-hidden">
+              <div
+                className={`relative rounded-[32px] border backdrop-blur-2xl p-8 shadow-2xl overflow-hidden ${
+                  darkMode
+                    ? "border-white/10 bg-white/5"
+                    : "border-gray-300 bg-white/80"
+                }`}
+              >
 
                 {/* INNER GLOW */}
                 <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-purple-500/10" />
@@ -203,37 +254,73 @@ const Hero = () => {
                   </div>
 
                   {/* NAME */}
-                  <h3 className="text-2xl font-bold text-center text-white mb-2">
+                  <h3
+                    className={`text-2xl font-bold text-center mb-2 ${
+                      darkMode ? "text-white" : "text-gray-900"
+                    }`}
+                  >
                     ZAID Z S
                   </h3>
 
                   {/* ROLE */}
-                  <p className="text-cyan-300 text-center mb-8">
+                  <p
+                    className={`text-center mb-8 ${
+                      darkMode ? "text-cyan-300" : "text-cyan-700"
+                    }`}
+                  >
                     AI/ML Research Intern @ Chiac ASI
                   </p>
 
                   {/* STATS */}
                   <div className="grid grid-cols-2 gap-4">
 
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-center">
+                    <div
+                      className={`rounded-2xl border p-4 text-center ${
+                        darkMode
+                          ? "border-white/10 bg-white/5"
+                          : "border-gray-300 bg-white"
+                      }`}
+                    >
 
-                      <h4 className="text-3xl font-black text-white">
+                      <h4
+                        className={`text-3xl font-black ${
+                          darkMode ? "text-white" : "text-gray-900"
+                        }`}
+                      >
                         9.2
                       </h4>
 
-                      <p className="text-sm text-gray-400">
+                      <p
+                        className={`text-sm ${
+                          darkMode ? "text-gray-400" : "text-gray-600"
+                        }`}
+                      >
                         GPA
                       </p>
 
                     </div>
 
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-center">
+                    <div
+                      className={`rounded-2xl border p-4 text-center ${
+                        darkMode
+                          ? "border-white/10 bg-white/5"
+                          : "border-gray-300 bg-white"
+                      }`}
+                    >
 
-                      <h4 className="text-3xl font-black text-white">
+                      <h4
+                        className={`text-3xl font-black ${
+                          darkMode ? "text-white" : "text-gray-900"
+                        }`}
+                      >
                         5+
                       </h4>
 
-                      <p className="text-sm text-gray-400">
+                      <p
+                        className={`text-sm ${
+                          darkMode ? "text-gray-400" : "text-gray-600"
+                        }`}
+                      >
                         AI Projects
                       </p>
 
@@ -254,7 +341,11 @@ const Hero = () => {
                     ].map((tech) => (
                       <span
                         key={tech}
-                        className="px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-sm text-cyan-300"
+                        className={`px-4 py-2 rounded-full border text-sm ${
+                          darkMode
+                            ? "bg-cyan-500/10 border-cyan-500/20 text-cyan-300"
+                            : "bg-cyan-100 border-cyan-300 text-cyan-700"
+                        }`}
                       >
                         {tech}
                       </span>

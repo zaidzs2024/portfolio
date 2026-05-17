@@ -10,40 +10,78 @@ import Footer from "./components/Footer";
 import LoadingScreen from "./components/LoadingScreen";
 
 function App() {
+
   const [loading, setLoading] = useState(true);
 
+  const [darkMode, setDarkMode] = useState(() => {
+
+    const savedTheme = localStorage.getItem("theme");
+
+    return savedTheme !== "light";
+
+  });
+
   useEffect(() => {
+
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 2200);
+    }, 1800);
 
     return () => clearTimeout(timer);
+
   }, []);
+
+  useEffect(() => {
+
+    if (darkMode) {
+
+      document.documentElement.classList.add("dark");
+
+      localStorage.setItem("theme", "dark");
+
+    } else {
+
+      document.documentElement.classList.remove("dark");
+
+      localStorage.setItem("theme", "light");
+
+    }
+
+  }, [darkMode]);
 
   if (loading) {
     return <LoadingScreen />;
   }
 
   return (
-    <div className="bg-[#030712] min-h-screen overflow-x-hidden text-white">
+    <div
+      className={`min-h-screen overflow-x-hidden transition-colors duration-500 ${
+        darkMode
+          ? "bg-[#030712] text-white"
+          : "bg-gray-100 text-gray-900"
+      }`}
+    >
 
-      <Navbar />
+      <Navbar
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+      />
 
       <main className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12">
 
-        <Hero />
+        <Hero darkMode={darkMode} />
 
-        <About />
+        <About darkMode={darkMode} />
 
-        <Skills />
+        <Skills darkMode={darkMode} />
 
-        <Projects />
+        <Projects darkMode={darkMode} />
 
-        <Contact />
+        <Contact darkMode={darkMode} />
 
       </main>
 
-      <Footer />
+      <Footer darkMode={darkMode} />
 
     </div>
   );
