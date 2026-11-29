@@ -125,7 +125,7 @@ const Contact = () => {
                   </p>
 
                   <p className="text-white text-lg">
-                    +91 9797039133
+                    +91 97XXXXXXXX
                   </p>
                 </div>
 
