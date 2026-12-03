@@ -154,7 +154,7 @@ const Footer = () => {
                 </p>
 
                 <p className="text-gray-300">
-                  +91 9797039133
+                  +91 97XXXXXXXX
                 </p>
               </div>
 
